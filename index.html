@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Asad | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2.section-title {
+      font-size: 1.85rem;
+      margin-bottom: 1.75rem;
+      color: var(--text);
+      position: relative;
+      display: inline-block;
+    }
+
+    h2.section-title::after {
+      content: "";
+      display: block;
+      width: 50%;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 0.35rem;
+      border-radius: 2px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.3rem 0.85rem;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Grid Layouts */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Tags / Skills */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .tag {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    /* Contact */
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      word-break: break-word;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      section {
+        padding: 3rem 0;
+      }
+      .hero {
+        padding: 3.5rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#home" class="logo">Muhammad Asad</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero / Introduction -->
+    <section id="home" class="hero">
+      <span class="badge">BSCS Student • FA24-BSCS-0102</span>
+      <h1>Hi, I'm <span>Muhammad Asad</span></h1>
+      <p>
+        Undergraduate Computer Science student focused on relational database design,
+        PL/SQL, Oracle APEX web applications, and Ubuntu Linux system administration.
+        I build structured, reliable software tailored to real-world workflows.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="card">
+        <p>
+          I am pursuing a Bachelor of Science in Computer Science (BSCS) at Mohammad Ali
+          Jinnah University. My technical work centers on developing end-to-end Oracle APEX
+          applications—ranging from logistics and purchase-order workflows to role-based
+          school management systems—while strengthening my foundation in Operating Systems,
+          C programming, Bash scripting, Docker containerization, and Git workflows on Ubuntu Linux.
+        </p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Bachelor of Science in Computer Science (BSCS)</h3>
+          <span class="meta">Mohammad Ali Jinnah University • ID: FA24-BSCS-0102</span>
+          <p>
+            Relevant coursework: Operating Systems, Computer Organization &amp; Architecture,
+            Digital Logic Design, Civic &amp; Community Engagement, and Organizational Behavior.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Databases &amp; Low-Code</h3>
+          <div class="tags">
+            <span class="tag">Oracle APEX</span>
+            <span class="tag">PL/SQL</span>
+            <span class="tag">SQL (DDL / DML)</span>
+            <span class="tag">Database Design</span>
+            <span class="tag">Triggers &amp; Functions</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Programming &amp; Web</h3>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">C Programming</span>
+            <span class="tag">Bash Scripting</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Systems &amp; DevOps</h3>
+          <div class="tags">
+            <span class="tag">Ubuntu Linux</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Git &amp; GitHub</span>
+            <span class="tag">VirtualBox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Logistics Management System (LMS)</h3>
+          <span class="meta">Oracle APEX • PL/SQL • SQL</span>
+          <p>
+            Built rate-card calculations, rider profiles, QR-based parcel scanning,
+            customer filtering, bulk status updates, and compact two-column printable
+            rider order and COD manifests with signature blocks.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Purchase Order (PO) Workflow Module</h3>
+          <span class="meta">Oracle APEX • PL/SQL</span>
+          <p>
+            Designed a multi-stage approval workflow (Draft, Submitted, Approved, Rejected,
+            Cancelled) with action audit logging, color-coded status styling, and
+            master-detail form validations.
+          </p>
+        </div>
+        <div class="card">
+          <h3>School Management System (SMS)</h3>
+          <span class="meta">Oracle APEX • Security &amp; RBAC</span>
+          <p>
+            Implemented relational schemas for campuses, classes, students, and fees,
+            along with custom PL/SQL authentication, role-based access control, and
+            hierarchical navigation menus.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Mini Equipment &amp; Asset Checkout Tracker</h3>
+          <span class="meta">Oracle APEX • Automation</span>
+          <p>
+            Created an asset tracking application with relational tables, Lists of Values
+            (LOVs), and automated PL/SQL processes toggling asset status between available
+            and checked out.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements & Certifications -->
+    <section id="achievements">
+      <h2 class="section-title">Achievements &amp; Highlights</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Missing Persons Web Platform Proposal</h3>
+          <span class="meta">Civic &amp; Community Engagement Project</span>
+          <p>
+            Authored a comprehensive project report and 12-slide presentation proposing a
+            community-focused web platform to assist in locating missing persons.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Dockerized Portfolio Deployment (OS Lab)</h3>
+          <span class="meta">Operating Systems Lab • Ubuntu Linux</span>
+          <p>
+            Containerized this responsive portfolio with Nginx in Docker, published source
+            code via Git CLI on Ubuntu, and deployed live on GitHub Pages.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="contact-list">
+        <div class="contact-item">
+          <span>Email</span>
+          <a href="mailto:your.email@example.com">asadbhaljee05@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span>GitHub</span>
+          <a href="https://github.com/Muhammad-Asad-786" target="_blank" rel="noopener noreferrer">
+            Muhammad-Asad-786
+          </a>
+        </div>
+        <div class="contact-item">
+          <span>Location</span>
+          <a href="#contact">Karachi, Pakistan</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Muhammad Asad • Built &amp; deployed with Docker and GitHub Pages</p>
+  </footer>
+</body>
+</html>
+
